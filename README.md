@@ -13,7 +13,7 @@ RollCall is a simple student self-registration portal for events. No authenticat
 There are **three vulnerabilities** to find and exploit:
 
 - **XSS:** A vulnerability allows client-side execution of scripts in the browser of anyone who views it.
-- **Broken Access Control:** An unauthenticated endpoint exposes sensitive data that should be protected is present.
+- **Broken Access Control:** An unauthenticated endpoint exposes sensitive data that should be protected.
 - **RCE:** An unauthenticated feature allows for remote execution of code, allowing attackers to write files to arbitrary locations on the server.
 
 This challenge is intended to be treated as a **white-box penetration test** -- read the source code!
