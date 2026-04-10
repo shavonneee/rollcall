@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   db:
     image: mysql:8
@@ -20,5 +18,7 @@ services:
       DB_USER: root
       DB_PASSWORD: yourpassword
       DB_NAME: student_portal
+    volumes:
+      - ./public/uploads:/app/public/uploads
     depends_on:
       - db

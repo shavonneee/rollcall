@@ -1,40 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Rollcall - A vulnerable Node.js web app
 
-## Getting Started
+## Introduction
 
-First, run the development server:
+**Rollcall** is an intetntionally vulnerable web application built with **Next.js**, **Node.js** and **MySQL**. It simulates a student event registration portal and is designed to be used as part of a **white-box penetration testing** exercise.
+
+## Application Overview
+
+RollCall is a simple student self-registration portal for events. No authentication is required to register -- students simply fill in their particulars and submit. After submission, their details appear on a public dashboard page with all "Registered Students" that anyone can view. Students may also log in to their automatically created accounts after registration to manage their own registration details.
+
+## Challenge
+
+There are **three vulnerabilities:** to find and exploit:
+
+- **XSS:** A vulnerability allows client-side execution of scripts in the browser of anyone who views it.
+- **Broken Access Control:** An unauthenticated endpoint exposes sensitive data that should be protected through broken access control.
+- **RCE:** An unauthenticated feature allows for remote execution of code, allowing attackers to write files to arbitrary locations on the server.
+
+This challenge is intended to be treated as a **white-box penetration test** -- read the source code!
+
+## Tech Stack
+
+- **Frontend/Backend:** Next.js (Pages Router)
+- **Runtime:** Node.js
+- **Database:** MySQL
+- **Deployment:** Docker + Docker Compose
+
+## How to begin
+
+Clone the repository and use [Docker Compose](https://docs.docker.com/compose/install/linux/) to launch the app:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/shavonneee/rollcall.git
+cd rollcall
+docker compose up --build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The app will subsequently be accessible at http://localhost:3000
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+To stop the app:
+```bash
+docker compose down
+```
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+To reset the app and clear all data:
+```bash
+docker compose down -v
+docker system prune -f
+```
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+## Interacting with the database
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+You can interact with the MySQL database via the Docker container:
+```bash
+docker compose exec db mysql -u root pyrootpassword student_portal
+```
 
-## Learn More
+```sql
+SHOW TABLES;
+SELECT * FROM students;
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Test Credentials
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+You can register your own account upon entering the portal to further explore its features.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+*Note: Registering for the event automatically creates an account with the associated email.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+Good luck and have fun!

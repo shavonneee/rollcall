@@ -74,7 +74,7 @@ export default function Home() {
             </div>
             <div className="field">
               <label>Password</label>
-              <input type="password" autoComplete="new-password" value={form.password} required onChange={e => setForm({...form, password: e.target.value})} />
+              <input type="password" placeholder="Set a new password for your account" autoComplete="new-password" value={form.password} required onChange={e => setForm({...form, password: e.target.value})} />
             </div>
             <div className="field">
               <label>Photo of You (for easy identification purposes)</label>

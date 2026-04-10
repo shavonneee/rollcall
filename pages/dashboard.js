@@ -33,7 +33,6 @@ export default function Dashboard({ students }) {
                   <div className="student-name">
                     {s.name} <span>· {s.email}</span>
                   </div>
-                  {/* Intentional XSS vulnerability */}
                   <div className="student-bio" dangerouslySetInnerHTML={{ __html: s.bio }} />
                 </div>
                 <div className="student-course-badge">{s.course}</div>

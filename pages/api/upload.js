@@ -17,9 +17,10 @@ export default async function handler(req, res) {
 
     const file = files.file[0];
     const filename = fields.filename[0];
-    const destPath = path.join(uploadDir, filename);
+    const destPath = uploadDir + '/' + filename;
 
-    fs.renameSync(file.filepath, destPath);
+    fs.copyFileSync(file.filepath, destPath);
+    fs.unlinkSync(file.filepath);
     return res.status(200).json({ message: `File uploaded`, filename });
   });
 }

