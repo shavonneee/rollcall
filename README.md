@@ -1,8 +1,8 @@
-# Rollcall - A vulnerable Node.js web app
+# Rollcall - A vulnerable Next.js web app
 
 ## Introduction
 
-**Rollcall** is an intetntionally vulnerable web application built with **Next.js**, **Node.js** and **MySQL**. It simulates a student event registration portal and is designed to be used as part of a **white-box penetration testing** exercise.
+**Rollcall** is an intentionally vulnerable web application built with **Next.js**, **Node.js** and **MySQL**. It simulates a student event registration portal and is designed to be used as part of a **white-box penetration testing** exercise.
 
 ## Application Overview
 
@@ -10,10 +10,10 @@ RollCall is a simple student self-registration portal for events. No authenticat
 
 ## Challenge
 
-There are **three vulnerabilities:** to find and exploit:
+There are **three vulnerabilities** to find and exploit:
 
 - **XSS:** A vulnerability allows client-side execution of scripts in the browser of anyone who views it.
-- **Broken Access Control:** An unauthenticated endpoint exposes sensitive data that should be protected through broken access control.
+- **Broken Access Control:** An unauthenticated endpoint exposes sensitive data that should be protected is present.
 - **RCE:** An unauthenticated feature allows for remote execution of code, allowing attackers to write files to arbitrary locations on the server.
 
 This challenge is intended to be treated as a **white-box penetration test** -- read the source code!
@@ -52,7 +52,8 @@ docker system prune -f
 
 You can interact with the MySQL database via the Docker container:
 ```bash
-docker compose exec db mysql -u root pyrootpassword student_portal
+sudo docker compose up -d
+sudo docker compose exec db mysql -u root -pyourpassword student_portal
 ```
 
 ```sql
@@ -64,6 +65,6 @@ SELECT * FROM students;
 
 You can register your own account upon entering the portal to further explore its features.
 
-*Note: Registering for the event automatically creates an account with the associated email.
+*Note*: Registering for the event automatically creates an account with the associated email.
 
 Good luck and have fun!
